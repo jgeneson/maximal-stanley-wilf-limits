@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The maximum and typical Stanley–Wilf limits have the same exponent"
+  description: >-
+    The maximum Stanley–Wilf limit of a permutation of length k is
+    exp(k^(1/2+o(1))). The exponent is the same for almost all permutations.
+    For each fixed 0 < α < 1/2 the number with limit at most exp(k^α)
+    is (k!)^(2α+o(1)). We prove the same results for the Füredi–Hajnal
+    limit, including a joint bound on the number of exceptions.
+  authors: ["Jesse Geneson"]
+  responsible_maintainers: ["Jesse Geneson"]
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05A16"]
+
+sources:
+  - title: "The maximum and typical Stanley–Wilf limits have the same exponent"
+    authors: ["Jesse Geneson"]
+    type: "paper"
+    relationship: "formalizes"
+    id: "https://www.researchgate.net/publication/419575301_The_maximum_and_typical_Stanley-Wilf_limits_have_the_same_exponent"
+    location: "Sections 1–7, ResearchGate preprint, December 2026"
+    note: >-
+      The manuscript and proofs were developed together. The comparison
+      covers Theorems 1 and 2, convergence to both limits, the
+      maximal exponents, the exceptional fraction and all four counting
+      exponents. The typical exponents, the comparison with the maxima
+      and the examples in Sections 2 and 7 have separate proofs.
+  - title: "Stanley–Wilf limits are typically exponential"
+    authors: ["Jacob Fox"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/1310.8378v1"
+    note: "The dyadic construction in Theorem 6 and the grid permutation."
+  - title: "Extremal functions of forbidden multidimensional matrices"
+    authors: ["Jesse T. Geneson", "Peter M. Tian"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/1506.03874v1"
+    note: "The ancestor count in Lemma 4.9, credited there to a lecture of Fox."
+  - title: "Better upper bounds on the Füredi–Hajnal limits of permutations"
+    authors: ["Josef Cibulka", "Jan Kynčl"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/1607.07491v3"
+    note: "Passing from a density condition at one size to a bound at all sizes."
+  - title: "Typical growth of the Füredi–Hajnal and Stanley–Wilf limits"
+    authors: ["Jesse Geneson"]
+    type: "paper"
+    relationship: "background"
+    location: "https://arxiv.org/abs/2610.02707"
+    note: "The earlier bound for almost all patterns and the choice of intervals."
+  - title: "On linear forbidden submatrices"
+    authors: ["Balázs Keszegh"]
+    type: "paper"
+    relationship: "background"
+    location: "Journal of Combinatorial Theory, Series A 116 (2009), 232–241, Theorem 2.2"
+    note: "Joining patterns at a corner."
+  - title: "Multicolour discrepancies"
+    authors: ["Benjamin Doerr", "Anand Srivastav"]
+    type: "paper"
+    relationship: "background"
+    location: "Combinatorics, Probability and Computing 12 (2003), 365–399"
+    note: "The multicolour discrepancy bound used in Lemma 5."
+  - title: "Applications of discrepancy theory in multiobjective approximation"
+    authors: ["Christian Glaßer", "Christian Reitwießner", "Maximilian Witek"]
+    type: "paper"
+    relationship: "background"
+    location: "FSTTCS 2011, LIPIcs 13 (2011), 55–65, Theorem 2"
+    note: "The rational form of the discrepancy bound proved in WindowRounding."
+
+status:
+  scope: >-
+    The proof modules and Solution have no placeholders. The independent
+    statement in Challenge has one deliberate placeholder. The proof
+    builds without that file. The supporting estimates needed for the
+    two main theorems are proved in the project or in Mathlib.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex"
+      tool_setup: >-
+        Under Jesse Geneson's direction, Codex assisted with exploring
+        and developing proofs, searching the literature, writing and
+        checking Lean code, preparing the manuscript and reviewing both.
+
+fidelity:
+  divergences: >-
+    The project proves the rational discrepancy bound, a sufficient
+    density transfer estimate and the corner construction used in the paper.
+    As explained in the paper's final subsection, we count matchings in
+    the avoiding board to bound L(P) below and prove L(P) ≤ 2^64 c(P)^2
+    for the upper comparison. We use the exceptional count for the lower
+    bound on the maximum. The statements do not assert the sharper
+    numerical constants of cited results.
+
+alignment:
+  namespace: "Maximal"
+  statements:
+    - source: "Section 1, main results and consequences"
+      lean: "Maximal.growth"
+      module: "Solution"
+    - source: "Section 1, avoidance by subsequences"
+      lean: "Maximal.mem_avoid_iff"
+      module: "Solution"
+    - source: "Section 1, least uniform base"
+      lean: "Maximal.least_uniform"
+      module: "Solution"
+    - source: "Theorem 1"
+      lean: "Maximal.theorem_one"
+      module: "Maximal.Results"
+    - source: "Theorem 2"
+      lean: "Maximal.theorem_two"
+      module: "Maximal.Results"
+    - source: "Section 1, maximal exponents"
+      lean: "Maximal.maximal_exponents"
+      module: "Maximal.Maxima"
+    - source: "Section 1, probability of an exceptional pattern"
+      lean: "Maximal.typical_tail"
+      module: "Maximal.Typical"
+    - source: "Section 1, four versions of the count"
+      lean: "Maximal.factorial_exponents"
+      module: "Maximal.Counting"
+    - source: "Section 2, the two grid averages in (2)"
+      lean: "Maximal.grid_averages"
+      module: "Maximal.Scale"
+    - source: "Section 2, largest mean of the occupied cell counts"
+      lean: "Maximal.Lower.max_occupiedMean"
+      module: "Maximal.Scale"
+    - source: "Lemma 3, choosing the grid"
+      lean: "Maximal.Lower.grid_of_density_gt"
+      module: "Maximal.LowerOccupancy"
+    - source: "Lemma 3, finite implication for positive h"
+      lean: "Maximal.Lower.FH_of_density_gt"
+      module: "Maximal.LowerOccupancy"
+    - source: "Section 2, occupancy lower bound"
+      lean: "Maximal.Lower.occupied_limits"
+      module: "Maximal.LowerOccupancy"
+    - source: "Section 2, full grids"
+      lean: "Maximal.grid_upper"
+      module: "Maximal.GridBound"
+    - source: "Lemma 3, counting pairs of marked trees"
+      lean: "Maximal.Lower.pair_count"
+      module: "Maximal.LowerMark"
+    - source: "Lemma 3, sum over the total number of nodes"
+      lean: "Maximal.Lower.sum_pairs"
+      module: "Maximal.LowerBad"
+    - source: "Lemma 3, bound in terms of the Füredi–Hajnal limit"
+      lean: "Maximal.Lower.density_FH"
+      module: "Maximal.LowerOccupancy"
+    - source: "Lemma 4, cancellation in the double sum"
+      lean: "Maximal.Window.telescope"
+      module: "Maximal.WindowEntropy"
+    - source: "Lemma 4, expected maximum over children"
+      lean: "Maximal.Window.average_bound"
+      module: "Maximal.WindowAverage"
+    - source: "Lemma 5, discrepancy for real data"
+      lean: "Maximal.real_discrepancy_bound"
+      module: "Maximal.WindowRounding"
+    - source: "Lemma 5, choice of rows"
+      lean: "Maximal.select_rows"
+      module: "Maximal.WindowChoice"
+    - source: "Lemma 6, one cut on both axes"
+      lean: "Maximal.cut_step"
+      module: "Maximal.Iteration"
+    - source: "Section 5, repeated cuts"
+      lean: "Maximal.iterate_cuts"
+      module: "Maximal.Iteration"
+    - source: "Section 6, construction for the lower bound"
+      lean: "Maximal.block_family"
+      module: "Maximal.Blocks"
+    - source: "Section 7, logarithmic multiplicity threshold"
+      lean: "Maximal.Lower.scattered_threshold"
+      module: "Maximal.LowerRate"
+    - source: "Section 7, occupied cells from bounded differences"
+      lean: "Maximal.Lower.scattered_density"
+      module: "Maximal.LowerScatter"
+    - source: "Section 7, permutations fixing the odd positions"
+      lean: "Maximal.Lower.scattered_exponents"
+      module: "Maximal.LowerRate"
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Two independent Codex referee agents"]
+  notes: >-
+    Jesse Geneson read the manuscript. Two independent Codex agents
+    reviewed the formalization and guide against the paper. No human
+    code review or external peer review is claimed. The proofs were
+    developed with the paper and do not rely on an earlier formalization
+    of these results.
